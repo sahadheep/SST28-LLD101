@@ -19,8 +19,13 @@ public class MarkerStyleFactory {
 
     public MarkerStyle get(String shape, String color, int size, boolean filled) {
         String key = shape + "|" + color + "|" + size + "|" + (filled ? "F" : "O");
-        // TODO: return cached instance if present; otherwise create, cache, and return.
-        return new MarkerStyle(shape, color, size, filled);
+        // return cached instance if present; otherwise create, cache, and return.
+        MarkerStyle s = cache.get(key);
+        if (s == null) {
+            s = new MarkerStyle(shape, color, size, filled);
+            cache.put(key, s);
+        }
+        return s;
     }
 
     public int cacheSize() {
